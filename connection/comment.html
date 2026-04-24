@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>意見回饋 - 健身工作坊</title>
+  <link rel="stylesheet" href="/css/main.css">
+  <style>
+    .form-wrap { max-width: 720px; margin: 0 auto; padding: 56px 24px 100px; }
+    .back-row { margin-bottom: 32px; }
+    .survey-card {
+      background: var(--white); border-radius: var(--rl);
+      padding: 40px; box-shadow: var(--shadow-m);
+    }
+    .survey-card h2 {
+      font-size: 1.2rem; font-weight: 700; color: var(--g800);
+      margin-bottom: 28px; padding-bottom: 16px;
+      border-bottom: 2px solid var(--g100);
+    }
+    .check-group { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+    .check-item {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--g50); border: 1.5px solid var(--g100);
+      border-radius: 8px; padding: 8px 14px; cursor: pointer;
+      font-size: .9rem; transition: all .2s; user-select: none;
+    }
+    .check-item input { accent-color: var(--g500); width: 16px; height: 16px; cursor: pointer; }
+    .radio-group { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+    .radio-item {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--g50); border: 1.5px solid var(--g100);
+      border-radius: 8px; padding: 8px 16px; cursor: pointer;
+      font-size: .9rem; transition: all .2s; user-select: none;
+    }
+    .radio-item input { accent-color: var(--g500); cursor: pointer; }
+    .submit-row { margin-top: 36px; text-align: center; }
+    .success-msg {
+      display: none; background: var(--g50);
+      border: 1.5px solid var(--g300); border-radius: var(--r);
+      color: var(--g700); padding: 16px 24px;
+      text-align: center; font-weight: 600; margin-top: 20px;
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/start/start1.html" class="logo">
+        <span class="logo-icon">🏋️</span>
+        <span class="logo-text">健身工作坊</span>
+      </a>
+      <nav class="main-nav">
+        <a href="/start/start1.html">首頁</a>
+        <a href="/index1.html">關於我們</a>
+        <a href="/class/course.html">課程介紹</a>
+        <a href="/shop.html">器材購買</a>
+        <a href="/connection/connection1.html" class="active">聯絡我們</a>
+        <a href="/loginpage" class="nav-cta">登入 / 註冊</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-hero">
+    <div class="hero-badge">📝 Feedback</div>
+    <h1>意見回饋</h1>
+    <p>您的建議是我們進步的動力，感謝您花時間填寫問卷</p>
+  </div>
+
+  <div class="form-wrap">
+    <div class="back-row">
+      <a href="/connection/connection1.html" class="btn-back">← 返回聯絡頁</a>
+    </div>
+
+    <div class="survey-card">
+      <h2>📊 使用體驗調查</h2>
+      <form id="surveyForm" onsubmit="submitForm(event)">
+
+        <div class="form-group">
+          <label>到訪日期</label>
+          <input type="date" id="visitDate">
+        </div>
+
+        <div class="form-group">
+          <label>本次使用時數（小時）</label>
+          <input type="number" id="usageHours" min="1" max="10" placeholder="請輸入 1 ～ 10">
+        </div>
+
+        <div class="form-group">
+          <label>使用的器材（可複選）</label>
+          <div class="check-group">
+            <label class="check-item"><input type="checkbox" value="跑步機"> 跑步機</label>
+            <label class="check-item"><input type="checkbox" value="健身車"> 健身車</label>
+            <label class="check-item"><input type="checkbox" value="啞鈴"> 啞鈴</label>
+            <label class="check-item"><input type="checkbox" value="槓鈴"> 槓鈴</label>
+            <label class="check-item"><input type="checkbox" value="瑜伽墊"> 瑜伽墊</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>器材整體滿意度</label>
+          <div class="radio-group">
+            <label class="radio-item"><input type="radio" name="equipSatisfy" value="非常滿意"> 非常滿意</label>
+            <label class="radio-item"><input type="radio" name="equipSatisfy" value="滿意"> 滿意</label>
+            <label class="radio-item"><input type="radio" name="equipSatisfy" value="普通"> 普通</label>
+            <label class="radio-item"><input type="radio" name="equipSatisfy" value="不滿意"> 不滿意</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>參加的課程（可複選）</label>
+          <div class="check-group">
+            <label class="check-item"><input type="checkbox" value="上肢課程"> 上肢課程</label>
+            <label class="check-item"><input type="checkbox" value="下肢課程"> 下肢課程</label>
+            <label class="check-item"><input type="checkbox" value="核心課程"> 核心課程</label>
+            <label class="check-item"><input type="checkbox" value="有氧課程"> 有氧課程</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>教學品質評分</label>
+          <div class="radio-group">
+            <label class="radio-item"><input type="radio" name="teachQuality" value="優秀"> 優秀</label>
+            <label class="radio-item"><input type="radio" name="teachQuality" value="良好"> 良好</label>
+            <label class="radio-item"><input type="radio" name="teachQuality" value="普通"> 普通</label>
+            <label class="radio-item"><input type="radio" name="teachQuality" value="待改善"> 待改善</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>您的年齡層</label>
+          <select id="ageGroup">
+            <option value="">請選擇</option>
+            <option>18 歲以下</option>
+            <option>18 – 25 歲</option>
+            <option>26 – 35 歲</option>
+            <option>36 – 45 歲</option>
+            <option>45 歲以上</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>其他意見或建議</label>
+          <textarea id="comments" rows="5" placeholder="請填寫您的想法……"></textarea>
+        </div>
+
+        <div class="submit-row">
+          <button type="submit" class="btn btn-primary" style="min-width:180px;">送出問卷 →</button>
+        </div>
+        <div class="success-msg" id="successMsg">
+          ✅ 感謝您的回饋！我們已收到您的問卷，將持續改善服務品質。
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>&copy; 2024 健身工作坊. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function submitForm(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('button[type="submit"]');
+
+      // 收集複選框
+      const 使用器材 = [...document.querySelectorAll('input[value]:checked')]
+        .filter(el => el.type === 'checkbox' && ['跑步機','健身車','啞鈴','槓鈴','瑜伽墊'].includes(el.value))
+        .map(el => el.value).join('、');
+      const 參加課程 = [...document.querySelectorAll('input[value]:checked')]
+        .filter(el => el.type === 'checkbox' && el.value.includes('課程'))
+        .map(el => el.value).join('、');
+
+      const data = {
+        到訪日期:   document.getElementById('visitDate').value,
+        使用時數:   document.getElementById('usageHours').value,
+        使用器材:   使用器材 || '未填',
+        器材滿意度: document.querySelector('input[name="equipSatisfy"]:checked')?.value || '未填',
+        參加課程:   參加課程 || '未填',
+        教學品質:   document.querySelector('input[name="teachQuality"]:checked')?.value || '未填',
+        年齡層:     document.getElementById('ageGroup').value || '未填',
+        意見:       document.getElementById('comments').value,
+      };
+
+      btn.textContent = '送出中…'; btn.disabled = true;
+
+      fetch('/feedback', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      })
+      .then(r => r.json())
+      .then(res => {
+        if (res.success) {
+          document.getElementById('successMsg').style.display = 'block';
+          document.getElementById('successMsg').scrollIntoView({ behavior: 'smooth' });
+          e.target.reset();
+        } else {
+          alert('送出失敗，請稍後再試');
+        }
+      })
+      .catch(() => alert('網路錯誤，請確認 server 正在運行'))
+      .finally(() => { btn.textContent = '送出問卷 →'; btn.disabled = false; });
+    }
+  </script>
+
+</body>
+</html>

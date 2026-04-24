@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>關於我們 — 健身工作坊</title>
+  <link rel="stylesheet" href="/css/main.css">
+  <style>
+    .coaches-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+      margin-top: 2.5rem;
+    }
+
+    .coach-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(29, 49, 36, 0.08);
+      border: 1px solid rgba(186, 206, 193, 0.3);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .coach-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 32px rgba(29, 49, 36, 0.15);
+    }
+
+    .coach-avatar {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .coach-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #1D3124;
+      margin-bottom: 0.25rem;
+    }
+
+    .coach-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #4a7c5e;
+      background: rgba(186, 206, 193, 0.35);
+      display: inline-block;
+      padding: 0.2rem 0.75rem;
+      border-radius: 20px;
+      margin-bottom: 0.85rem;
+    }
+
+    .coach-desc {
+      font-size: 0.925rem;
+      color: #555;
+      line-height: 1.65;
+      margin-bottom: 1.25rem;
+    }
+
+    .coach-link {
+      display: inline-block;
+      padding: 0.5rem 1.25rem;
+      border: 2px solid #1D3124;
+      border-radius: 8px;
+      color: #1D3124;
+      font-weight: 600;
+      font-size: 0.875rem;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .coach-link:hover {
+      background: #1D3124;
+      color: #fff;
+    }
+
+    .mission-block {
+      background: linear-gradient(135deg, #1D3124 0%, #2e5040 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 3rem 2.5rem;
+      margin-top: 3rem;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .mission-icon {
+      font-size: 4rem;
+      flex-shrink: 0;
+    }
+
+    .mission-text h2 {
+      color: #BACEC1;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.5rem;
+    }
+
+    .mission-text p {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: rgba(255,255,255,0.9);
+      margin: 0;
+    }
+
+    @media (max-width: 640px) {
+      .mission-block {
+        flex-direction: column;
+        text-align: center;
+      }
+      .coaches-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .coaches-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/start/start1.html" class="logo">
+        <span class="logo-icon">🏋️</span>
+        <span class="logo-text">健身工作坊</span>
+      </a>
+      <nav class="main-nav">
+        <a href="/start/start1.html">首頁</a>
+        <a href="/index1.html" class="active">關於我們</a>
+        <a href="/class/course.html">課程介紹</a>
+        <a href="/shop.html">器材購買</a>
+        <a href="/connection/connection1.html">聯絡我們</a>
+        <a href="/loginpage" class="nav-cta">登入 / 註冊</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero fade-up">
+    <h1>關於我們</h1>
+    <p>認識健身工作坊的故事、使命與專業教練團隊</p>
+  </section>
+
+  <div class="container">
+
+    <div class="mission-block fade-up">
+      <span class="mission-icon">🎯</span>
+      <div class="mission-text">
+        <h2>我們的使命</h2>
+        <p>健身工作坊致力於提供專業健身資訊和課程，相信每個人都應該有機會享受健康和活力的生活。我們的目標是幫助每一位學員實現健康目標，提升生活品質，讓健康成為一種生活方式。</p>
+      </div>
+    </div>
+
+    <section class="section fade-up">
+      <p class="section-sub">MEET THE EXPERTS</p>
+      <h2 class="section-title">專業教練團隊</h2>
+
+      <div class="coaches-grid">
+
+        <div class="coach-card">
+          <span class="coach-avatar">👨‍⚕️</span>
+          <div class="coach-name">Johnny 醫師</div>
+          <div class="coach-title">營養師</div>
+          <p class="coach-desc">專精於運動營養領域，幫助客戶制定個人化健康飲食計劃，讓飲食成為訓練的最佳後盾。</p>
+          <a href="/coach/Johnny.html" class="coach-link">查看詳細介紹</a>
+        </div>
+
+        <div class="coach-card">
+          <span class="coach-avatar">🏃‍♀️</span>
+          <div class="coach-name">Yuchen 教練</div>
+          <div class="coach-title">有氧運動專家</div>
+          <p class="coach-desc">擁有豐富的有氧訓練經驗，專注於幫助學員提升心肺耐力，打造更有活力的體能狀態。</p>
+          <a href="/coach/Yuchen.html" class="coach-link">查看詳細介紹</a>
+        </div>
+
+        <div class="coach-card">
+          <span class="coach-avatar">💪</span>
+          <div class="coach-name">Ethan 教練</div>
+          <div class="coach-title">重量訓練專家</div>
+          <p class="coach-desc">深耕重量訓練多年，擅長幫助學員正確掌握動作技巧，有效增加肌肉力量與體態塑造。</p>
+          <a href="/coach/Ethan.html" class="coach-link">查看詳細介紹</a>
+        </div>
+
+        <div class="coach-card">
+          <span class="coach-avatar">🧗</span>
+          <div class="coach-name">Henry 教練</div>
+          <div class="coach-title">健身教練</div>
+          <p class="coach-desc">提供全方位體能訓練指導，結合功能性訓練與基礎健身，適合各程度學員循序漸進成長。</p>
+          <a href="/coach/Henry.html" class="coach-link">查看詳細介紹</a>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+  <footer class="site-footer">
+    <p>&copy; 2024 健身工作坊. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

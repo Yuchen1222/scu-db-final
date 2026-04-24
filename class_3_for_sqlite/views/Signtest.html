@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登入與註冊</title>
+    <style>
+        @keyframes border-glow {
+            0% {
+                box-shadow: 0 0 5px #0ff, 0 0 10px #0ff, 0 0 15px #0ff;
+            }
+            50% {
+                box-shadow: 0 0 10px #0f9b8e, 0 0 20px #0f9b8e, 0 0 30px #0f9b8e;
+            }
+            100% {
+                box-shadow: 0 0 5px #0ff, 0 0 10px #0ff, 0 0 15px #0ff;
+            }
+        }
+
+        .wrapper {
+            border: 2px solid transparent;
+            border-radius: 10px;
+            animation: border-glow 3s linear infinite;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #141414;
+            font-family: Arial, sans-serif;
+            color: #fff;
+        }
+
+        .wrapper {
+            width: 400px;
+            padding: 40px;
+            background: rgba(0, 0, 0, 0.75);
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .wrapper h2 {
+            margin-bottom: 20px;
+            font-size: 24px;
+            color: #0f9b8e;
+            text-shadow: 0 0 5px #0f9b8e, 0 0 10px #0f9b8e, 0 0 15px #0f9b8e;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid #0f9b8e;
+            color: #fff;
+            outline: none;
+            font-size: 16px;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .input-group input:focus {
+            border-bottom: 2px solid #0ff;
+            box-shadow: 0 0 5px #0ff, 0 0 10px #0ff, 0 0 15px #0ff;
+        }
+
+        .input-group label {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+            transition: all 0.3s ease-in-out;
+            color: #0f9b8e;
+        }
+
+        .input-group input:focus + label,
+        .input-group input:not(:placeholder-shown) + label {
+            top: -10px;
+            left: 0;
+            font-size: 12px;
+            color: #0ff;
+        }
+
+        .remember {
+            margin-bottom: 20px;
+        }
+
+        .remember label {
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .remember input {
+            margin-right: 10px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #0f9b8e;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            color: #fff;
+            transition: all 0.3s ease-in-out;
+            text-decoration: none;
+            display: block;
+        }
+
+        button:hover {
+            background: #0ff;
+            box-shadow: 0 0 5px #0ff, 0 0 10px #0ff, 0 0 15px #0ff;
+        }
+
+        .signUp-link {
+            margin-top: 20px;
+        }
+
+        .signUp-link a {
+            color: #0ff;
+            text-decoration: none;
+            transition: color 0.3s ease-in-out;
+        }
+
+        .signUp-link a:hover {
+            color: #0f9b8e;
+        }
+
+        .cardLayout {
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            margin: 10px 0;
+            padding: 10px;
+            background-color: #fff;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        table, th, td {
+            border: 1px solid #ddd;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        #dataSection {
+            display: none;
+            color: #000;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        #dataSection h2 {
+            color: #0f9b8e;
+        }
+
+        input {
+            padding: 5px;
+            margin-right: 10px;
+        }
+
+        .data-buttons {
+            margin-top: 10px;
+        }
+
+        .data-buttons button {
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper" id="formWrapper">
+        <!-- <form id="loginForm" style="display: block;">
+            <h2>Login</h2>
+            <div class="input-group">
+                <input type="text" id="loginUsername" required placeholder="Username">
+            </div>
+            <div class="input-group">
+                <input type="password" id="loginPassword" required placeholder="Password">
+            </div>
+            <div class="remember">
+                <label><input type="checkbox">Remember me</label>
+            </div>
+            <button type="button" onclick="login()">Login</button>
+            <div class="signUp-link">
+                <p>Don't have an account? <a href="#" onclick="switchForm('signUpForm')">Sign Up</a></p>
+            </div>
+        </form> -->
+        <form id="signUpForm" style="display: none;">
+            <h2>Sign Up</h2>
+            <div class="input-group">
+                <input type="text" id="inputA" required placeholder="Username">
+            </div>
+            <div class="input-group">
+                <input type="email" id="inputB" required placeholder="Email">
+            </div>
+            <div class="input-group">
+                <input type="password" id="inputC" required placeholder="Password">
+            </div>
+            <!-- <div class="input-group">
+                <input type="password" id="confirmPassword" required placeholder="Confirm Password">
+            </div> -->
+            <button type="button" onclick="signUp()">Sign Up</button>
+            <div class="signUp-link">
+                <p>Already have an account? <a href="#" onclick="switchForm('loginForm')">Login</a></p>
+            </div>
+        </form>
+    </div>
+
+    <div id="dataSection" class="cardLayout">
+        <p style="text-align: center">abcd</p>
+        <input type="text" id="inputA" placeholder="帳號">
+        <input type="text" id="inputB" placeholder="信箱">
+        <input type="text" id="inputC" placeholder="密碼">
+        <div class="data-buttons">
+            <button id="addButton" onclick="addData()">新增資料</button>
+            <button id="refreshButton" onclick="fetchData()">重新整理資料</button>
+        </div>
+        <table id="record2">
+            <thead>
+                <tr>
+                    <th>帳號</th>
+                    <th>信箱</th>
+                    <th>密碼</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <script>
+        function fetchData() {
+            var xhr = new XMLHttpRequest();
+            xhr.open("GET", "/users", true);
+            xhr.onreadystatechange = function () {
+                if (xhr.readyState == 4 && xhr.status == 200) {
+                    var data = JSON.parse(xhr.responseText).users;
+                    var tableBody = document.querySelector("#record2 tbody");
+                    tableBody.innerHTML = ""; // 清空現有資料
+                    // 遍歷每個資料物件，創建表格行和填充資料
+                    for (var i = 0; i < data.length; i++) {
+                        var tableRow = document.createElement("tr");
+                        // 遍歷資料物件中的每個屬性
+                        for (var key in data[i]) {
+                            // 創建表格的一個單元格 <td>
+                            var tableData = document.createElement("td");
+                            // 將資料填充到單元格中
+                            tableData.textContent = data[i][key];
+                            // 將單元格添加到行中
+                            tableRow.appendChild(tableData);
+                        }
+                        // 將行添加到表格主體中
+                        tableBody.appendChild(tableRow);
+                    }
+                }
+            };
+            xhr.send();
+        }
+        function redirectToHomePage() {
+            document.getElementById("formWrapper").style.display = "none";
+            document.getElementById("dataSection").style.display = "block";
+        }
+
+        // function login() {
+        //     var username = document.getElementById("loginUsername").value;
+        //     var password = document.getElementById("loginPassword").value;
+
+        //     if (username === "" || password === "") {
+        //         alert("請輸入完整的資料");
+        //     } else {
+        //         // 模擬登入成功
+        //         redirectToHomePage();
+        //     }
+        // }
+
+        function signUp() {
+            var username = document.getElementById("inputA").value;
+            var email = document.getElementById("inputB").value;
+            var password = document.getElementById("inputC").value;
+            // var confirmPassword = document.getElementById("inputD").value;
+
+            var xhr = new XMLHttpRequest();
+            xhr.open("POST", "/addUser", true);
+            xhr.setRequestHeader("Content-Type", "application/json;charset=UTF-8");
+            xhr.onreadystatechange = function () {
+                if (xhr.readyState == 4 && xhr.status == 200) {
+                    fetchData(); 
+                // 清空表單
+                document.getElementById("inputA").value = "";
+                document.getElementById("inputB").value = "";
+                document.getElementById("inputC").value = "";
+                // document.getElementById("inputD").value = "";
+                }
+                // 切換到登錄表單
+                // switchForm("loginForm");
+            };
+            var data = {
+                帳號: username,
+                信箱: email,
+                密碼: password,
+            };
+            xhr.send(JSON.stringify(data));
+        }
+        
+        // function redirectToHomePage() {
+        //     // 模擬登入成功後直接跳轉到首頁的行為
+        //     window.location.href = "views\start1.html";
+        // }
+
+        // function login() {
+        //     // 獲取使用者輸入的資料
+        //     var username = document.getElementById("inputA").value;
+        //     // var email = document.getElementById("inputB").value;
+        //     var password = document.getElementById("inputC").value;
+        //     console.log(username)
+        //     console.log(password)
+        //         redirectToHomePage();
+        //     // // 檢查是否有資料未輸入
+        //     // if (username === "" || password === "") {
+        //     //     alert("請輸入完整的資料");
+        //     // } else {
+        //     //     // 若資料完整，執行登入函式
+        //     //     redirectToHomePage();
+        //     // }
+        // }
+
+        // function switchForm(formId) {
+        //     // 切換表單的顯示狀態
+        //     var loginForm = document.getElementById("loginForm");
+        //     var signUpForm = document.getElementById("signUpForm");
+
+        //     if (formId === "loginForm") {
+        //         loginForm.style.display = "block";
+        //         signUpForm.style.display = "none";
+        //     } else if (formId === "signUpForm") {
+        //         loginForm.style.display = "none";
+        //         signUpForm.style.display = "block";
+        //     }
+        // }
+            document.addEventListener("DOMContentLoaded", function () {
+            fetchData(); // 載入時獲取並顯示資料
+
+            // 監聽按鈕點擊事件，執行對應函數
+            document.getElementById("refreshButton").addEventListener("click", function () {
+                fetchData(); // 重新整理資料
+            });
+
+            document.getElementById("addButton").addEventListener("click", function () {
+                addData(); // 新增資料
+            });
+        });
+    </script>
+</body>
+</html>

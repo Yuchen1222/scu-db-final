@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>訂單歷史 - 健身工作坊</title>
+  <link rel="stylesheet" href="/css/main.css">
+  <style>
+    .orders-wrap { max-width: 960px; margin: 0 auto; padding: 48px 24px 100px; }
+
+    /* ── Toolbar ── */
+    .toolbar {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px; margin-bottom: 28px;
+    }
+    .toolbar-left { display: flex; align-items: center; gap: 12px; }
+    .toolbar h2 { font-size: 1.25rem; font-weight: 800; color: var(--g800); }
+    .count-badge {
+      background: var(--g50); border: 1.5px solid var(--g200);
+      color: var(--g700); font-size: .82rem; font-weight: 700;
+      padding: 4px 12px; border-radius: 20px;
+    }
+
+    /* ── Order card ── */
+    .order-card {
+      background: var(--white); border-radius: var(--rl);
+      box-shadow: var(--shadow-s); margin-bottom: 20px;
+      overflow: hidden;
+      transition: box-shadow .2s var(--ease);
+    }
+    .order-card:hover { box-shadow: var(--shadow-m); }
+
+    .order-head {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px;
+      padding: 18px 24px;
+      background: var(--g50); border-bottom: 1.5px solid var(--g100);
+    }
+    .order-id {
+      font-size: .8rem; font-weight: 700; color: var(--muted);
+      letter-spacing: .5px; text-transform: uppercase;
+    }
+    .order-meta { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .order-account {
+      display: flex; align-items: center; gap: 6px;
+      font-weight: 700; color: var(--g800); font-size: .9rem;
+    }
+    .order-time { color: var(--muted); font-size: .82rem; }
+    .order-total {
+      font-size: 1.05rem; font-weight: 800; color: var(--g500);
+      white-space: nowrap;
+    }
+
+    /* ── Items list ── */
+    .order-items { padding: 16px 24px; }
+    .order-items-title {
+      font-size: .78rem; font-weight: 700; color: var(--muted);
+      letter-spacing: 1px; text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .item-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 9px 0; border-bottom: 1px solid var(--g50);
+      gap: 12px;
+    }
+    .item-row:last-child { border-bottom: none; }
+    .item-name { font-weight: 600; font-size: .9rem; color: var(--text); flex: 1; }
+    .item-qty {
+      background: var(--g50); color: var(--g700);
+      font-size: .78rem; font-weight: 700;
+      padding: 3px 10px; border-radius: 12px; white-space: nowrap;
+    }
+    .item-price { font-size: .88rem; font-weight: 700; color: var(--g800); white-space: nowrap; }
+
+    /* ── Empty / Loading ── */
+    .empty-state { text-align: center; padding: 72px 24px; color: var(--muted); }
+    .empty-state .icon { font-size: 3.5rem; margin-bottom: 16px; }
+    .empty-state p { font-size: .95rem; }
+    .empty-state a { color: var(--g500); font-weight: 600; }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spinner {
+      display: inline-block; width: 22px; height: 22px;
+      border: 3px solid var(--g200); border-top-color: var(--g500);
+      border-radius: 50%; animation: spin .8s linear infinite;
+      vertical-align: middle; margin-right: 8px;
+    }
+    .loading { text-align: center; padding: 56px; color: var(--muted); font-size: .92rem; }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/start/start1.html" class="logo">
+        <span class="logo-icon">🏋️</span>
+        <span class="logo-text">健身工作坊</span>
+      </a>
+      <nav class="main-nav">
+        <a href="/start/start1.html">首頁</a>
+        <a href="/index1.html">關於我們</a>
+        <a href="/class/course.html">課程介紹</a>
+        <a href="/shop.html" class="active">器材購買</a>
+        <a href="/connection/connection1.html">聯絡我們</a>
+        <a href="/loginpage" class="nav-cta">登入 / 註冊</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-hero">
+    <div class="hero-badge">📦 Orders</div>
+    <h1>訂單歷史紀錄</h1>
+    <p>查看所有已成立的購買訂單</p>
+  </div>
+
+  <div class="orders-wrap">
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <h2>📋 所有訂單</h2>
+        <span class="count-badge" id="countBadge">載入中…</span>
+      </div>
+      <button class="btn btn-outline" onclick="loadOrders()" style="padding:8px 20px;font-size:.88rem;">
+        🔄 重新整理
+      </button>
+    </div>
+
+    <div id="orderList">
+      <div class="loading"><span class="spinner"></span>載入訂單中…</div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>&copy; 2024 健身工作坊. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function loadOrders() {
+      document.getElementById('orderList').innerHTML =
+        '<div class="loading"><span class="spinner"></span>載入訂單中…</div>';
+
+      fetch('/orders')
+        .then(r => r.json())
+        .then(data => {
+          const orders = data.orders || [];
+          document.getElementById('countBadge').textContent = '共 ' + orders.length + ' 筆';
+
+          if (!orders.length) {
+            document.getElementById('orderList').innerHTML = `
+              <div class="empty-state">
+                <div class="icon">🛒</div>
+                <p>目前還沒有任何訂單<br>
+                <a href="/shop.html">前往器材購買</a></p>
+              </div>`;
+            return;
+          }
+
+          document.getElementById('orderList').innerHTML = orders.map(order => {
+            let items = [];
+            try { items = JSON.parse(order['商品清單']); } catch(e) {}
+            const itemsHtml = items.map(item => `
+              <div class="item-row">
+                <div class="item-name">${esc(item['名稱'] || '-')}</div>
+                <div class="item-qty">× ${item['數量'] || 1}</div>
+                <div class="item-price">NT$ ${(item['單價'] || 0).toLocaleString()}</div>
+              </div>
+            `).join('');
+
+            return `
+              <div class="order-card">
+                <div class="order-head">
+                  <div>
+                    <div class="order-id">訂單 #${order.id}</div>
+                    <div class="order-meta" style="margin-top:4px;">
+                      <div class="order-account">👤 ${esc(order['帳號'] || '訪客')}</div>
+                      <div class="order-time">🕐 ${esc(order['時間'] || '-')}</div>
+                    </div>
+                  </div>
+                  <div class="order-total">NT$ ${(order['總金額'] || 0).toLocaleString()}</div>
+                </div>
+                <div class="order-items">
+                  <div class="order-items-title">購買商品</div>
+                  ${itemsHtml || '<div style="color:var(--muted);font-size:.85rem;">無商品資料</div>'}
+                </div>
+              </div>
+            `;
+          }).join('');
+        })
+        .catch(() => {
+          document.getElementById('orderList').innerHTML =
+            '<div class="empty-state"><div class="icon">⚠️</div><p>載入失敗，請確認 server 是否運行中</p></div>';
+        });
+    }
+
+    function esc(str) {
+      return String(str)
+        .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+
+    loadOrders();
+  </script>
+
+</body>
+</html>

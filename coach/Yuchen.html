@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yuchen 教練 - 健身工作坊</title>
+  <link rel="stylesheet" href="/css/main.css" />
+  <style>
+    .coach-layout {
+      display: flex; gap: 48px; align-items: flex-start;
+      max-width: 900px; margin: 0 auto; padding: 64px 24px;
+    }
+    .coach-photo {
+      width: 280px; height: 280px; flex-shrink: 0;
+      border-radius: 20px; object-fit: cover; object-position: top;
+      box-shadow: 0 8px 32px rgba(29,49,36,.2);
+    }
+    .coach-info h2 { font-size: 1.8rem; font-weight: 800; color: var(--g800); margin-bottom: 8px; }
+    .coach-role { color: var(--g400); font-weight: 600; font-size: 1rem; margin-bottom: 20px; }
+    .coach-info p { color: var(--muted); line-height: 1.8; margin-bottom: 16px; }
+    @media(max-width:680px) {
+      .coach-layout { flex-direction: column; align-items: center; padding: 40px 20px; }
+      .coach-photo { width: 200px; height: 200px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/start/start1.html" class="logo">
+        <span class="logo-icon">🏋️</span>
+        <span class="logo-text">健身工作坊</span>
+      </a>
+      <nav class="main-nav">
+        <a href="/start/start1.html">首頁</a>
+        <a href="/index1.html">關於我們</a>
+        <a href="/class/course.html">課程介紹</a>
+        <a href="/shop.html">器材購買</a>
+        <a href="/connection/connection1.html">聯絡我們</a>
+        <a href="/loginpage" class="nav-cta">登入 / 註冊</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <h1>Yuchen 教練</h1>
+    <p class="section-sub">有氧運動專家</p>
+  </section>
+
+  <div class="coach-layout">
+    <img src="/coach/宇晨_0.jpg" alt="Yuchen 教練" class="coach-photo" />
+    <div class="coach-info">
+      <h2>Yuchen 教練</h2>
+      <p class="coach-role">有氧運動專家</p>
+      <p>Yuchen 教練是有氧運動和心肺訓練的專家，對各種有氧運動項目有深入研究。她幫助學員提升心肺耐力、燃燒脂肪，同時享受運動的樂趣，讓健身成為生活中美好的一部分。</p>
+      <a href="javascript:history.back()" class="btn-back">← 返回</a>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>&copy; 2024 健身工作坊. All rights reserved.</p>
+  </footer>
+</body>
+</html>

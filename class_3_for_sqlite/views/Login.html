@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登入 - 健身工作坊</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      background: #0a1510;
+      display: flex; align-items: center; justify-content: center;
+      min-height: 100vh;
+      background-image: radial-gradient(ellipse at 30% 40%, rgba(29,49,36,.6) 0%, transparent 60%),
+                        radial-gradient(ellipse at 70% 70%, rgba(74,146,104,.15) 0%, transparent 50%);
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { box-shadow: 0 0 10px rgba(74,146,104,.4), 0 0 30px rgba(74,146,104,.15), inset 0 0 20px rgba(74,146,104,.03); }
+      50%       { box-shadow: 0 0 20px rgba(106,173,132,.6), 0 0 50px rgba(106,173,132,.2), inset 0 0 30px rgba(106,173,132,.05); }
+    }
+
+    .card {
+      width: 420px; max-width: 94vw;
+      background: rgba(15,28,20,.92);
+      border: 1px solid rgba(74,146,104,.35);
+      border-radius: 20px;
+      padding: 48px 40px;
+      animation: glowPulse 3.5s ease-in-out infinite;
+      backdrop-filter: blur(16px);
+    }
+
+    .brand {
+      text-align: center; margin-bottom: 36px;
+    }
+    .brand-icon { font-size: 2.8rem; display: block; margin-bottom: 10px; }
+    .brand-name {
+      font-size: 1.1rem; font-weight: 700; letter-spacing: 1px;
+      background: linear-gradient(135deg, #6aad84, #a8d5b8);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .brand-sub { color: rgba(255,255,255,.4); font-size: .78rem; margin-top: 4px; }
+
+    h2 { color: #fff; font-size: 1.5rem; font-weight: 800; margin-bottom: 28px; }
+
+    .input-group { position: relative; margin-bottom: 28px; }
+    .input-group input {
+      width: 100%; background: transparent;
+      border: none; border-bottom: 1.5px solid rgba(74,146,104,.4);
+      color: #fff; padding: 12px 4px 10px;
+      font-size: .95rem; outline: none;
+      transition: border-color .25s;
+      font-family: inherit;
+    }
+    .input-group input:focus { border-bottom-color: #6aad84; }
+    .input-group label {
+      position: absolute; left: 4px; top: 12px;
+      color: rgba(255,255,255,.4); font-size: .9rem;
+      pointer-events: none;
+      transition: all .25s;
+    }
+    .input-group input:focus + label,
+    .input-group input:not(:placeholder-shown) + label {
+      top: -10px; font-size: .72rem; color: #6aad84;
+    }
+
+    .remember {
+      display: flex; align-items: center; gap: 8px;
+      margin-bottom: 28px; color: rgba(255,255,255,.5); font-size: .85rem; cursor: pointer;
+    }
+    .remember input { accent-color: #4a9268; width: 15px; height: 15px; cursor: pointer; }
+
+    .btn-login {
+      width: 100%; padding: 14px;
+      background: linear-gradient(135deg, #1D3124, #4a9268);
+      border: none; border-radius: 10px;
+      color: #fff; font-size: 1rem; font-weight: 700;
+      cursor: pointer; letter-spacing: .5px;
+      transition: opacity .2s, transform .15s;
+    }
+    .btn-login:hover { opacity: .88; }
+    .btn-login:active { transform: scale(.98); }
+
+    .alt-link {
+      text-align: center; margin-top: 24px;
+      color: rgba(255,255,255,.45); font-size: .85rem;
+    }
+    .alt-link a { color: #6aad84; font-weight: 600; text-decoration: none; transition: color .2s; }
+    .alt-link a:hover { color: #a8d5b8; }
+
+    .error-msg {
+      display: none; background: rgba(231,76,60,.15);
+      border: 1px solid rgba(231,76,60,.3); border-radius: 8px;
+      color: #e87c6c; padding: 10px 14px;
+      font-size: .85rem; margin-bottom: 20px; text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="brand">
+      <span class="brand-icon">🏋️</span>
+      <div class="brand-name">健身工作坊</div>
+      <div class="brand-sub">GreenForce Fitness</div>
+    </div>
+
+    <h2>歡迎回來</h2>
+    <div class="error-msg" id="errorMsg"></div>
+
+    <div class="input-group">
+      <input type="text" id="loginUsername" placeholder=" ">
+      <label>帳號</label>
+    </div>
+    <div class="input-group">
+      <input type="password" id="loginPassword" placeholder=" ">
+      <label>密碼</label>
+    </div>
+    <label class="remember">
+      <input type="checkbox"> 記住我
+    </label>
+
+    <button class="btn-login" onclick="login()">登入</button>
+
+    <div class="alt-link">
+      還沒有帳號？<a href="/user">立即註冊</a>
+    </div>
+  </div>
+
+  <script>
+    function login() {
+      var username = document.getElementById('loginUsername').value.trim();
+      var password = document.getElementById('loginPassword').value.trim();
+      var errEl = document.getElementById('errorMsg');
+      errEl.style.display = 'none';
+
+      if (!username || !password) {
+        showError('請輸入帳號與密碼');
+        return;
+      }
+
+      var btn = document.querySelector('.btn-login');
+      btn.textContent = '登入中…'; btn.disabled = true;
+
+      var xhr = new XMLHttpRequest();
+      xhr.open('POST', '/login', true);
+      xhr.setRequestHeader('Content-Type', 'application/json;charset=UTF-8');
+      xhr.onreadystatechange = function () {
+        if (xhr.readyState !== 4) return;
+        btn.textContent = '登入'; btn.disabled = false;
+        if (xhr.status === 200) {
+          var res = JSON.parse(xhr.responseText);
+          if (res.success) {
+            window.location.href = '/start/start1.html';
+          } else {
+            showError('帳號或密碼錯誤，請重試');
+          }
+        } else {
+          showError('伺服器錯誤，請稍後再試');
+        }
+      };
+      xhr.send(JSON.stringify({ 帳號: username, 密碼: password }));
+    }
+
+    function showError(msg) {
+      var el = document.getElementById('errorMsg');
+      el.textContent = msg; el.style.display = 'block';
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') login();
+    });
+  </script>
+
+</body>
+</html>

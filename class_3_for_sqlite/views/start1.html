@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>健身工作坊 — 首頁</title>
+  <link rel="stylesheet" href="/css/main.css">
+  <style>
+    .hero {
+      position: relative; min-height: 88vh;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; background: var(--g900);
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: url('/start/LDE.png') center/cover no-repeat;
+      opacity: .25;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg,rgba(13,31,21,.92) 0%,rgba(46,92,62,.55) 60%,rgba(13,31,21,.85) 100%);
+    }
+    .hero-content {
+      position: relative; z-index: 2; text-align: center;
+      color: var(--white); padding: 40px 24px; max-width: 800px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(74,146,104,.3); border: 1px solid rgba(106,173,132,.5);
+      color: #a8d5b8; font-size: .78rem; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      padding: 6px 16px; border-radius: 24px; margin-bottom: 20px;
+    }
+    .hero-content h1 {
+      font-size: clamp(2.2rem,6vw,4rem); font-weight: 800;
+      letter-spacing: -1px; line-height: 1.15; margin-bottom: 20px;
+    }
+    .hero-content h1 em {
+      font-style: normal;
+      background: linear-gradient(135deg,#6aad84,#a8d5b8);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-content p { font-size: 1.1rem; opacity: .85; max-width: 520px; margin: 0 auto 36px; line-height: 1.8; }
+    .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    .stats-bar {
+      background: var(--g800); padding: 28px 24px;
+      display: grid; grid-template-columns: repeat(4,1fr);
+    }
+    .stat { text-align: center; color: var(--white); padding: 12px; }
+    .stat-num { font-size: 1.8rem; font-weight: 800; color: var(--g300); }
+    .stat-label { font-size: .8rem; opacity: .7; margin-top: 2px; }
+
+    .team-section { max-width: 1100px; margin: 0 auto; padding: 80px 24px; }
+    .team-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(220px,1fr)); gap: 24px; margin-top: 40px; }
+    .team-card {
+      background: var(--white); border-radius: var(--rl); overflow: hidden;
+      box-shadow: var(--shadow-s); text-align: center;
+      transition: transform .25s var(--ease), box-shadow .25s var(--ease);
+      text-decoration: none;
+    }
+    .team-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-l); }
+    .team-photo { width: 100%; height: 200px; object-fit: cover; object-position: top; }
+    .team-photo-ph {
+      width: 100%; height: 200px;
+      background: linear-gradient(135deg,var(--g100),var(--g200));
+      display: flex; align-items: center; justify-content: center; font-size: 4rem;
+    }
+    .team-info { padding: 20px; }
+    .team-name { font-size: 1.05rem; font-weight: 700; color: var(--g800); }
+    .team-role { font-size: .82rem; color: var(--muted); margin-top: 4px; }
+
+    .cta-section { background: linear-gradient(135deg,var(--g600),var(--g400)); padding: 72px 24px; text-align: center; color: var(--white); }
+    .cta-section h2 { font-size: 2rem; font-weight: 800; margin-bottom: 12px; }
+    .cta-section p { opacity: .88; margin-bottom: 32px; font-size: 1.05rem; }
+
+    @media(max-width:600px) { .stats-bar { grid-template-columns: repeat(2,1fr); } }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/start/start1.html" class="logo">
+        <span class="logo-icon">🏋️</span>
+        <span class="logo-text">健身工作坊</span>
+      </a>
+      <nav class="main-nav">
+        <a href="/start/start1.html" class="active">首頁</a>
+        <a href="/index1.html">關於我們</a>
+        <a href="/class/course.html">課程介紹</a>
+        <a href="/shop.html">器材購買</a>
+        <a href="/connection/connection1.html">聯絡我們</a>
+        <a href="/loginpage" class="nav-cta">登入 / 註冊</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content fade-up">
+      <div class="hero-badge">🏋️ Let's Do Exercise</div>
+      <h1>打造你的<br><em>最強版本</em></h1>
+      <p>健身工作坊提供專業教練、多元課程與頂級器材，陪你從每一次訓練中成長，實現你的健康目標。</p>
+      <div class="hero-btns">
+        <a href="/class/course.html" class="btn btn-primary">探索課程 →</a>
+        <a href="/index1.html" class="btn btn-outline" style="border-color:rgba(255,255,255,.5);color:#fff;">認識我們</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats-bar">
+    <div class="stat"><div class="stat-num">4+</div><div class="stat-label">專業教練</div></div>
+    <div class="stat"><div class="stat-num">5</div><div class="stat-label">課程類別</div></div>
+    <div class="stat"><div class="stat-num">12+</div><div class="stat-label">器材品項</div></div>
+    <div class="stat"><div class="stat-num">100%</div><div class="stat-label">專業品質</div></div>
+  </div>
+
+  <section class="team-section">
+    <div class="section-title">我們的教練團隊</div>
+    <p class="section-sub">每位教練都擁有豐富的健身訓練經驗，為你量身打造最適合的計畫</p>
+    <div class="team-grid">
+      <a href="/coach/Johnny.html" class="team-card">
+        <div class="team-photo-ph">👨‍⚕️</div>
+        <div class="team-info">
+          <div class="team-name">Johnny 醫師</div>
+          <div class="team-role">營養師</div>
+        </div>
+      </a>
+      <a href="/coach/Yuchen.html" class="team-card">
+        <img src="/start/宇晨_0.jpg" class="team-photo" alt="Yuchen">
+        <div class="team-info">
+          <div class="team-name">Yuchen 教練</div>
+          <div class="team-role">有氧運動專家</div>
+        </div>
+      </a>
+      <a href="/coach/Ethan.html" class="team-card">
+        <img src="/coach/S__81543174_0.jpg" class="team-photo" alt="Ethan">
+        <div class="team-info">
+          <div class="team-name">Ethan 教練</div>
+          <div class="team-role">重量訓練專家</div>
+        </div>
+      </a>
+      <a href="/coach/Henry.html" class="team-card">
+        <img src="/coach/S__81543172_0.jpg" class="team-photo" alt="Henry">
+        <div class="team-info">
+          <div class="team-name">Henry 教練</div>
+          <div class="team-role">健身教練</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <h2>準備好開始了嗎？</h2>
+    <p>立即加入健身工作坊，讓每一天都成為你健康生活的新起點</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+      <a href="/class/course.html" class="btn" style="background:#fff;color:#1D3124;">瀏覽課程</a>
+      <a href="/shop.html" class="btn" style="background:rgba(255,255,255,.15);color:#fff;border:2px solid rgba(255,255,255,.4);">購買器材</a>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>&copy; 2024 健身工作坊. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

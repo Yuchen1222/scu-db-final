@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>課程介紹 — 健身工作坊</title>
+  <link rel="stylesheet" href="/css/main.css">
+  <style>
+    .course-section {
+      margin-bottom: 3.5rem;
+    }
+
+    .course-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .course-icon {
+      font-size: 2.75rem;
+      flex-shrink: 0;
+    }
+
+    .course-title-block h2 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #1D3124;
+      margin: 0 0 0.25rem;
+    }
+
+    .course-title-block p {
+      color: #666;
+      font-size: 0.95rem;
+      margin: 0;
+    }
+
+    .course-divider {
+      border: none;
+      border-top: 2px solid rgba(186, 206, 193, 0.5);
+      margin: 1rem 0 1.5rem;
+    }
+
+    .sub-courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .sub-course-card {
+      background: #fff;
+      border: 1.5px solid rgba(186, 206, 193, 0.4);
+      border-radius: 14px;
+      padding: 1.5rem 1.25rem;
+      text-decoration: none;
+      color: #1D3124;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      box-shadow: 0 2px 10px rgba(29, 49, 36, 0.05);
+    }
+
+    .sub-course-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(29, 49, 36, 0.13);
+      border-color: #1D3124;
+    }
+
+    .sub-course-card .sub-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #4a7c5e;
+    }
+
+    .sub-course-card .sub-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .sub-course-card .sub-arrow {
+      margin-top: auto;
+      font-size: 1.1rem;
+      color: #BACEC1;
+      transition: color 0.2s;
+    }
+
+    .sub-course-card:hover .sub-arrow {
+      color: #1D3124;
+    }
+
+    .course-wrapper {
+      background: #fff;
+      border-radius: 20px;
+      padding: 2rem 2.25rem;
+      box-shadow: 0 4px 18px rgba(29, 49, 36, 0.07);
+      border-left: 5px solid #1D3124;
+    }
+
+    .course-wrapper:nth-child(2) { border-left-color: #4a7c5e; }
+    .course-wrapper:nth-child(3) { border-left-color: #2e5040; }
+    .course-wrapper:nth-child(4) { border-left-color: #6ea07a; }
+    .course-wrapper:nth-child(5) { border-left-color: #BACEC1; }
+
+    @media (max-width: 480px) {
+      .sub-courses-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .course-wrapper {
+        padding: 1.5rem 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/start/start1.html" class="logo">
+        <span class="logo-icon">🏋️</span>
+        <span class="logo-text">健身工作坊</span>
+      </a>
+      <nav class="main-nav">
+        <a href="/start/start1.html">首頁</a>
+        <a href="/index1.html">關於我們</a>
+        <a href="/class/course.html" class="active">課程介紹</a>
+        <a href="/shop.html">器材購買</a>
+        <a href="/connection/connection1.html">聯絡我們</a>
+        <a href="/loginpage" class="nav-cta">登入 / 註冊</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero fade-up">
+    <h1>專業課程介紹</h1>
+    <p>從基礎到進階，找到最適合你的訓練計劃</p>
+  </section>
+
+  <div class="container">
+
+    <p class="section-sub" style="text-align:center; margin-bottom: 0.5rem;">TRAINING PROGRAMS</p>
+    <h2 class="section-title" style="text-align:center; margin-bottom: 3rem;">選擇你的訓練方向</h2>
+
+    <div class="course-section fade-up">
+      <div class="course-wrapper">
+        <div class="course-header">
+          <span class="course-icon">💪</span>
+          <div class="course-title-block">
+            <h2>上肢訓練</h2>
+            <p>全面鍛鍊肩膀、手臂、背部，打造強壯上半身</p>
+          </div>
+        </div>
+        <hr class="course-divider">
+        <div class="sub-courses-grid">
+          <a href="/class/upper1.html" class="sub-course-card">
+            <span class="sub-label">Upper Body</span>
+            <span class="sub-name">肩膀訓練</span>
+            <span class="sub-arrow">→</span>
+          </a>
+          <a href="/class/upper2.html" class="sub-course-card">
+            <span class="sub-label">Upper Body</span>
+            <span class="sub-name">手臂訓練</span>
+            <span class="sub-arrow">→</span>
+          </a>
+          <a href="/class/upper3.html" class="sub-course-card">
+            <span class="sub-label">Upper Body</span>
+            <span class="sub-name">背部訓練</span>
+            <span class="sub-arrow">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-section fade-up">
+      <div class="course-wrapper">
+        <div class="course-header">
+          <span class="course-icon">🦵</span>
+          <div class="course-title-block">
+            <h2>下肢訓練</h2>
+            <p>強化大腿、小腿、臀部，建立穩固的下盤力量</p>
+          </div>
+        </div>
+        <hr class="course-divider">
+        <div class="sub-courses-grid">
+          <a href="/class/lower1.html" class="sub-course-card">
+            <span class="sub-label">Lower Body</span>
+            <span class="sub-name">大腿訓練</span>
+            <span class="sub-arrow">→</span>
+          </a>
+          <a href="/class/lower2.html" class="sub-course-card">
+            <span class="sub-label">Lower Body</span>
+            <span class="sub-name">小腿訓練</span>
+            <span class="sub-arrow">→</span>
+          </a>
+          <a href="/class/lower3.html" class="sub-course-card">
+            <span class="sub-label">Lower Body</span>
+            <span class="sub-name">臀部訓練</span>
+            <span class="sub-arrow">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-section fade-up">
+      <div class="course-wrapper">
+        <div class="course-header">
+          <span class="course-icon">🧱</span>
+          <div class="course-title-block">
+            <h2>核心訓練</h2>
+            <p>強化腹肌、腰背肌群，建立身體穩定性與爆發力基礎</p>
+          </div>
+        </div>
+        <hr class="course-divider">
+        <div class="sub-courses-grid">
+          <a href="/class/main1.html" class="sub-course-card">
+            <span class="sub-label">Core</span>
+            <span class="sub-name">腹部訓練</span>
+            <span class="sub-arrow">→</span>
+          </a>
+          <a href="/class/main2.html" class="sub-course-card">
+            <span class="sub-label">Core</span>
+            <span class="sub-name">腰背訓練</span>
+            <span class="sub-arrow">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-section fade-up">
+      <div class="course-wrapper">
+        <div class="course-header">
+          <span class="course-icon">🏃</span>
+          <div class="course-title-block">
+            <h2>有氧訓練</h2>
+            <p>提升心肺功能，燃燒脂肪，增強整體耐力與體力</p>
+          </div>
+        </div>
+        <hr class="course-divider">
+        <div class="sub-courses-grid">
+          <a href="/class/air1.html" class="sub-course-card">
+            <span class="sub-label">Cardio</span>
+            <span class="sub-name">慢跑訓練</span>
+            <span class="sub-arrow">→</span>
+          </a>
+          <a href="/class/air2.html" class="sub-course-card">
+            <span class="sub-label">Cardio</span>
+            <span class="sub-name">跳繩訓練</span>
+            <span class="sub-arrow">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-section fade-up">
+      <div class="course-wrapper">
+        <div class="course-header">
+          <span class="course-icon">🧘</span>
+          <div class="course-title-block">
+            <h2>其他課程</h2>
+            <p>瑜伽、普拉提、伸展放鬆，兼顧身心靈的全面健康</p>
+          </div>
+        </div>
+        <hr class="course-divider">
+        <div class="sub-courses-grid">
+          <a href="/class/other1.html" class="sub-course-card">
+            <span class="sub-label">Wellness</span>
+            <span class="sub-name">瑜伽課程</span>
+            <span class="sub-arrow">→</span>
+          </a>
+          <a href="/class/other2.html" class="sub-course-card">
+            <span class="sub-label">Wellness</span>
+            <span class="sub-name">普拉提課程</span>
+            <span class="sub-arrow">→</span>
+          </a>
+          <a href="/class/other3.html" class="sub-course-card">
+            <span class="sub-label">Wellness</span>
+            <span class="sub-name">拉伸放鬆</span>
+            <span class="sub-arrow">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="site-footer">
+    <p>&copy; 2024 健身工作坊. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

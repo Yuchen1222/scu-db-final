@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>聯絡我們 — 健身工作坊</title>
+  <link rel="stylesheet" href="/css/main.css">
+  <style>
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .info-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      box-shadow: 0 4px 18px rgba(29, 49, 36, 0.07);
+      border: 1px solid rgba(186, 206, 193, 0.35);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .info-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 28px rgba(29, 49, 36, 0.13);
+    }
+
+    .info-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .info-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #1D3124;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .info-card p {
+      font-size: 1.05rem;
+      color: #444;
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .cta-block {
+      background: linear-gradient(135deg, #1D3124 0%, #2e5040 100%);
+      border-radius: 20px;
+      padding: 3.5rem 2.5rem;
+      text-align: center;
+      margin-top: 4rem;
+      margin-bottom: 2rem;
+    }
+
+    .cta-block h2 {
+      color: #fff;
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .cta-block p {
+      color: rgba(255,255,255,0.8);
+      font-size: 1rem;
+      margin-bottom: 2rem;
+      line-height: 1.65;
+    }
+
+    .cta-block .btn {
+      display: inline-block;
+      padding: 0.85rem 2.25rem;
+      background: #BACEC1;
+      color: #1D3124;
+      font-weight: 700;
+      font-size: 1rem;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .cta-block .btn:hover {
+      background: #fff;
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 500px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .cta-block {
+        padding: 2.5rem 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/start/start1.html" class="logo">
+        <span class="logo-icon">🏋️</span>
+        <span class="logo-text">健身工作坊</span>
+      </a>
+      <nav class="main-nav">
+        <a href="/start/start1.html">首頁</a>
+        <a href="/index1.html">關於我們</a>
+        <a href="/class/course.html">課程介紹</a>
+        <a href="/shop.html">器材購買</a>
+        <a href="/connection/connection1.html" class="active">聯絡我們</a>
+        <a href="/loginpage" class="nav-cta">登入 / 註冊</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero fade-up">
+    <h1>聯絡我們</h1>
+    <p>有任何疑問或需要協助，我們隨時在這裡為你服務</p>
+  </section>
+
+  <div class="container">
+
+    <section class="section fade-up">
+      <p class="section-sub">GET IN TOUCH</p>
+      <h2 class="section-title">聯絡資訊</h2>
+
+      <div class="contact-grid">
+
+        <div class="info-card">
+          <span class="info-icon">📞</span>
+          <h3>電話</h3>
+          <p>0968-893-150</p>
+        </div>
+
+        <div class="info-card">
+          <span class="info-icon">📧</span>
+          <h3>電子信箱</h3>
+          <p>info@example.com</p>
+        </div>
+
+        <div class="info-card">
+          <span class="info-icon">📍</span>
+          <h3>地址</h3>
+          <p>123 虛擬街</p>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="cta-block fade-up">
+      <h2>想告訴我們你的想法？</h2>
+      <p>無論是課程建議、服務改善，還是任何回饋，<br>我們都非常歡迎你的意見，讓我們一起變得更好。</p>
+      <a href="/connection/comment.html" class="btn btn-primary">✏️ 填寫意見回饋</a>
+      <a href="/feedbacks.html" class="btn btn-outline" style="margin-top:12px;">📋 查看問卷紀錄</a>
+    </div>
+
+  </div>
+
+  <footer class="site-footer">
+    <p>&copy; 2024 健身工作坊. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

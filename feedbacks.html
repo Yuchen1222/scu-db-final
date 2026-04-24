@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>問卷紀錄 - 健身工作坊</title>
+  <link rel="stylesheet" href="/css/main.css">
+  <style>
+    .wrap { max-width: 960px; margin: 0 auto; padding: 48px 24px 100px; }
+
+    .toolbar {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px; margin-bottom: 28px;
+    }
+    .toolbar-left { display: flex; align-items: center; gap: 12px; }
+    .toolbar h2 { font-size: 1.25rem; font-weight: 800; color: var(--g800); }
+    .count-badge {
+      background: var(--g50); border: 1.5px solid var(--g200);
+      color: var(--g700); font-size: .82rem; font-weight: 700;
+      padding: 4px 12px; border-radius: 20px;
+    }
+
+    /* ── Feedback card ── */
+    .fb-card {
+      background: var(--white); border-radius: var(--rl);
+      box-shadow: var(--shadow-s); margin-bottom: 20px; overflow: hidden;
+      transition: box-shadow .2s var(--ease);
+    }
+    .fb-card:hover { box-shadow: var(--shadow-m); }
+
+    .fb-head {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px;
+      padding: 16px 24px;
+      background: var(--g50); border-bottom: 1.5px solid var(--g100);
+    }
+    .fb-id { font-size: .78rem; font-weight: 700; color: var(--muted); letter-spacing: .5px; }
+    .fb-meta { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .fb-date { color: var(--g700); font-weight: 600; font-size: .88rem; }
+    .fb-time { color: var(--muted); font-size: .8rem; }
+
+    .fb-body { padding: 20px 24px; }
+    .fb-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px; margin-bottom: 16px;
+    }
+    .fb-item {}
+    .fb-label {
+      font-size: .72rem; font-weight: 700; color: var(--muted);
+      letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px;
+    }
+    .fb-value { font-size: .9rem; font-weight: 600; color: var(--text); }
+
+    .tag-pill {
+      display: inline-block; background: var(--g50);
+      border: 1.5px solid var(--g200); border-radius: 12px;
+      font-size: .78rem; font-weight: 600; color: var(--g700);
+      padding: 3px 10px; margin: 2px 3px 2px 0;
+    }
+
+    .satisfy-badge {
+      display: inline-block; border-radius: 12px;
+      font-size: .82rem; font-weight: 700; padding: 4px 12px;
+    }
+    .s-great  { background: #d4edda; color: #1a6b30; }
+    .s-good   { background: #d1ecf1; color: #0c5460; }
+    .s-ok     { background: #fff3cd; color: #856404; }
+    .s-bad    { background: #f8d7da; color: #721c24; }
+
+    .fb-opinion {
+      background: var(--g50); border-left: 3px solid var(--g300);
+      border-radius: 0 8px 8px 0; padding: 12px 16px;
+      font-size: .88rem; color: var(--text); line-height: 1.7;
+      margin-top: 4px; white-space: pre-wrap;
+    }
+    .fb-opinion-empty { color: var(--muted); font-style: italic; }
+
+    /* ── Empty / Loading ── */
+    .empty-state { text-align: center; padding: 72px 24px; color: var(--muted); }
+    .empty-state .icon { font-size: 3.5rem; margin-bottom: 16px; }
+    .empty-state a { color: var(--g500); font-weight: 600; }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spinner {
+      display: inline-block; width: 22px; height: 22px;
+      border: 3px solid var(--g200); border-top-color: var(--g500);
+      border-radius: 50%; animation: spin .8s linear infinite;
+      vertical-align: middle; margin-right: 8px;
+    }
+    .loading { text-align: center; padding: 56px; color: var(--muted); font-size: .92rem; }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/start/start1.html" class="logo">
+        <span class="logo-icon">🏋️</span>
+        <span class="logo-text">健身工作坊</span>
+      </a>
+      <nav class="main-nav">
+        <a href="/start/start1.html">首頁</a>
+        <a href="/index1.html">關於我們</a>
+        <a href="/class/course.html">課程介紹</a>
+        <a href="/shop.html">器材購買</a>
+        <a href="/connection/connection1.html" class="active">聯絡我們</a>
+        <a href="/loginpage" class="nav-cta">登入 / 註冊</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-hero">
+    <div class="hero-badge">📝 Feedback</div>
+    <h1>問卷回饋紀錄</h1>
+    <p>查看所有使用者提交的意見與建議</p>
+    <div style="margin-top:20px;">
+      <a href="/connection/comment.html" class="btn"
+         style="background:rgba(255,255,255,.15);color:#fff;border:1.5px solid rgba(255,255,255,.4);font-size:.88rem;padding:10px 22px;">
+        ✏️ 填寫新問卷
+      </a>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <h2>📋 所有問卷</h2>
+        <span class="count-badge" id="countBadge">載入中…</span>
+      </div>
+      <button class="btn btn-outline" onclick="loadFeedbacks()" style="padding:8px 20px;font-size:.88rem;">
+        🔄 重新整理
+      </button>
+    </div>
+
+    <div id="fbList">
+      <div class="loading"><span class="spinner"></span>載入問卷中…</div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>&copy; 2024 健身工作坊. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const satisfyClass = { '非常滿意':'s-great', '優秀':'s-great', '滿意':'s-good', '良好':'s-good', '普通':'s-ok', '不滿意':'s-bad', '待改善':'s-bad' };
+
+    function loadFeedbacks() {
+      document.getElementById('fbList').innerHTML =
+        '<div class="loading"><span class="spinner"></span>載入問卷中…</div>';
+
+      fetch('/feedbacks')
+        .then(r => r.json())
+        .then(data => {
+          const list = data.feedbacks || [];
+          document.getElementById('countBadge').textContent = '共 ' + list.length + ' 筆';
+
+          if (!list.length) {
+            document.getElementById('fbList').innerHTML = `
+              <div class="empty-state">
+                <div class="icon">📭</div>
+                <p>目前還沒有問卷紀錄<br>
+                <a href="/connection/comment.html">填寫第一份問卷</a></p>
+              </div>`;
+            return;
+          }
+
+          document.getElementById('fbList').innerHTML = list.map(fb => {
+            const 器材 = (fb['使用器材'] || '').split('、').filter(Boolean);
+            const 課程 = (fb['參加課程'] || '').split('、').filter(Boolean);
+            const equipCls = satisfyClass[fb['器材滿意度']] || 's-ok';
+            const teachCls = satisfyClass[fb['教學品質']] || 's-ok';
+            const hasOpinion = fb['意見'] && fb['意見'].trim();
+
+            return `
+              <div class="fb-card">
+                <div class="fb-head">
+                  <div class="fb-id">問卷 #${fb.id}</div>
+                  <div class="fb-meta">
+                    <div class="fb-date">📅 ${esc(fb['到訪日期'] || '未填')}</div>
+                    <div class="fb-time">🕐 ${esc(fb['時間'] || '')}</div>
+                  </div>
+                </div>
+                <div class="fb-body">
+                  <div class="fb-grid">
+                    <div class="fb-item">
+                      <div class="fb-label">使用時數</div>
+                      <div class="fb-value">${esc(fb['使用時數'] || '未填')} 小時</div>
+                    </div>
+                    <div class="fb-item">
+                      <div class="fb-label">年齡層</div>
+                      <div class="fb-value">${esc(fb['年齡層'] || '未填')}</div>
+                    </div>
+                    <div class="fb-item">
+                      <div class="fb-label">器材滿意度</div>
+                      <div class="fb-value">
+                        <span class="satisfy-badge ${equipCls}">${esc(fb['器材滿意度'] || '未填')}</span>
+                      </div>
+                    </div>
+                    <div class="fb-item">
+                      <div class="fb-label">教學品質</div>
+                      <div class="fb-value">
+                        <span class="satisfy-badge ${teachCls}">${esc(fb['教學品質'] || '未填')}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  ${器材.length ? `
+                    <div class="fb-item" style="margin-bottom:12px;">
+                      <div class="fb-label">使用器材</div>
+                      <div style="margin-top:4px;">${器材.map(t=>`<span class="tag-pill">🏋️ ${esc(t)}</span>`).join('')}</div>
+                    </div>` : ''}
+
+                  ${課程.length ? `
+                    <div class="fb-item" style="margin-bottom:12px;">
+                      <div class="fb-label">參加課程</div>
+                      <div style="margin-top:4px;">${課程.map(t=>`<span class="tag-pill">📚 ${esc(t)}</span>`).join('')}</div>
+                    </div>` : ''}
+
+                  <div class="fb-item">
+                    <div class="fb-label">其他意見</div>
+                    <div class="fb-opinion ${hasOpinion ? '' : 'fb-opinion-empty'}">
+                      ${hasOpinion ? esc(fb['意見']) : '（無填寫）'}
+                    </div>
+                  </div>
+                </div>
+              </div>`;
+          }).join('');
+        })
+        .catch(() => {
+          document.getElementById('fbList').innerHTML =
+            '<div class="empty-state"><div class="icon">⚠️</div><p>載入失敗，請確認 server 是否運行中</p></div>';
+        });
+    }
+
+    function esc(str) {
+      return String(str)
+        .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+
+    loadFeedbacks();
+  </script>
+
+</body>
+</html>
